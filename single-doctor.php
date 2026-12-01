@@ -76,6 +76,10 @@ while ( have_posts() ) :
 	if ( function_exists( 'estecapelli_doctor_display_position' ) ) {
 		$position = estecapelli_doctor_display_position( $name, $position );
 	}
+	if ( function_exists( 'estecapelli_doctor_display_text' ) ) {
+		$bio         = estecapelli_doctor_display_text( $name, $bio );
+		$credentials = estecapelli_doctor_display_text( $name, $credentials );
+	}
 
 	$is_turkish_profile = function_exists( 'estecapelli_is_turkish_request' ) && estecapelli_is_turkish_request();
 

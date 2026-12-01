@@ -3001,3 +3001,56 @@ function estecapelli_doctor_display_position( $name, $position ) {
 function estecapelli_team_photo_map() {
 	return array( 'Sandra' => 'sandra.webp' );
 }
+
+/**
+ * Kutlar's résumé text: "hair-transplant specialist" becomes Medical Director.
+ *
+ * The bio and credentials on the live doctor posts still carry the old
+ * wording and the importers never overwrite them, so the profile page swaps
+ * the phrases here. Each phrase is unique to its language, so one map covers
+ * all eight; typographic apostrophes and HTML entities are matched too.
+ *
+ * @param string       $name  Doctor name as displayed.
+ * @param string|array $value Bio string, or credentials (strings or rows).
+ * @return string|array
+ */
+function estecapelli_doctor_display_text( $name, $value ) {
+	if ( false === stripos( (string) $name, 'Kutlar' ) ) {
+		return $value;
+	}
+	if ( is_array( $value ) ) {
+		foreach ( $value as $k => $v ) {
+			$value[ $k ] = estecapelli_doctor_display_text( $name, $v );
+		}
+		return $value;
+	}
+	if ( ! is_string( $value ) || '' === $value ) {
+		return $value;
+	}
+
+	$pairs = array(
+		'is a hair-transplant specialist and co-founder of Estecapelli' => 'is the Medical Director and co-founder of Estecapelli',
+		'Hair-transplant specialist — trainer of specialists worldwide' => 'Medical Director — trainer of hair-transplant specialists worldwide',
+		'es especialista en trasplante capilar y cofundador de Estecapelli' => 'es director médico y cofundador de Estecapelli',
+		'Especialista en trasplante capilar — formador de profesionales a escala internacional' => 'Director médico — formador de especialistas en trasplante capilar a escala internacional',
+		'est spécialiste de la greffe de cheveux et cofondateur d\'Estecapelli' => 'est directeur médical et cofondateur d\'Estecapelli',
+		'Spécialiste de la greffe de cheveux — formateur de spécialistes à l\'international' => 'Directeur médical — formateur de spécialistes de la greffe de cheveux à l\'international',
+		'è specialista in trapianto di capelli e cofondatore di Estecapelli' => 'è direttore medico e cofondatore di Estecapelli',
+		'Specialista in trapianto di capelli — formatore di professionisti a livello internazionale' => 'Direttore medico — formatore di specialisti in trapianto di capelli a livello internazionale',
+		'jest specjalistą przeszczepu włosów i współzałożycielem Estecapelli' => 'jest dyrektorem medycznym i współzałożycielem Estecapelli',
+		'Specjalista przeszczepu włosów — szkoli specjalistów na całym świecie' => 'Dyrektor medyczny — szkoli specjalistów przeszczepu włosów na całym świecie',
+		'é especialista em transplante capilar e cofundador da Estecapelli' => 'é diretor médico e cofundador da Estecapelli',
+		'Especialista em transplante capilar — formador de profissionais à escala internacional' => 'Diretor médico — formador de especialistas em transplante capilar à escala internacional',
+		'este un specialist în transplant de păr și cofondator al Estecapelli' => 'este directorul medical și cofondatorul Estecapelli',
+		'Specialist în transplant de păr — trainer de specialiști la nivel mondial' => 'Director medical — trainer de specialiști în transplant de păr la nivel mondial',
+		'saç ekimi uzmanı ve Estecapelli\'nin kurucu ortağıdır' => 'Estecapelli\'nin tıbbi direktörü ve kurucu ortağıdır',
+		'Saç ekimi uzmanı — uluslararası uzman eğitimi' => 'Tıbbi Direktör — uluslararası saç ekimi uzmanı eğitimi',
+	);
+
+	foreach ( $pairs as $old => $new ) {
+		foreach ( array( "'", '’', '&#039;', '&#8217;' ) as $apos ) {
+			$value = str_replace( str_replace( "'", $apos, $old ), str_replace( "'", $apos, $new ), $value );
+		}
+	}
+	return $value;
+}

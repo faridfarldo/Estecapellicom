@@ -65,10 +65,10 @@ if ( ! function_exists( 'estecapelli_doctors_seed' ) ) {
 				'slug'             => 'mehmet-hanifi-kutlar',
 				'name'             => 'Mehmet Hanifi Kutlar',
 				'position'         => __( 'Medical Director & Co-Founder', 'estecapelli' ),
-				'bio'              => __( 'Mehmet Hanifi Kutlar is a hair-transplant specialist and co-founder of Estecapelli. Born in Istanbul in 1988, he studied health sciences at Süleyman Demirel, Nişantaşı and Üsküdar Universities and has spent his career at the forefront of hair restoration — training many of the specialists now working in clinics around the world. Alongside Estecapelli he co-founded the medical-travel group Bench Turizm, building an operation that today spans seven countries and serves patients from more than 47 nations, with his work featured across international press.', 'estecapelli' ),
+				'bio'              => __( 'Mehmet Hanifi Kutlar is the Medical Director and co-founder of Estecapelli. Born in Istanbul in 1988, he studied health sciences at Süleyman Demirel, Nişantaşı and Üsküdar Universities and has spent his career at the forefront of hair restoration — training many of the specialists now working in clinics around the world. Alongside Estecapelli he co-founded the medical-travel group Bench Turizm, building an operation that today spans seven countries and serves patients from more than 47 nations, with his work featured across international press.', 'estecapelli' ),
 				'credentials'      => array(
 					__( 'Co-founder — Estecapelli & Bench Turizm', 'estecapelli' ),
-					__( 'Hair-transplant specialist — trainer of specialists worldwide', 'estecapelli' ),
+					__( 'Medical Director — trainer of hair-transplant specialists worldwide', 'estecapelli' ),
 					__( 'Health-sciences education — Süleyman Demirel, Nişantaşı & Üsküdar Universities', 'estecapelli' ),
 					__( 'International reach — active in 7 countries, patients from 47+ nations', 'estecapelli' ),
 					__( 'Research background — supported by TÜBİTAK', 'estecapelli' ),
