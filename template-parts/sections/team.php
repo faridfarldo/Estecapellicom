@@ -59,6 +59,15 @@ $initials = static function ( $name ) {
 				// An uploaded ACF image wins; otherwise fall back to a plain URL
 				// (used for theme-bundled photos passed through the page seed).
 				$photo_src = ! empty( $photo['url'] ) ? $photo['url'] : ( $m['photo_url'] ?? '' );
+				// Still nothing: use the member's bundled portrait, if the theme
+				// ships one. Render-time, so it works in every language without
+				// waiting for a database fix on live.
+				if ( ! $photo_src && function_exists( 'estecapelli_team_photo_map' ) ) {
+					$bundled = estecapelli_team_photo_map()[ trim( wp_strip_all_tags( $name ) ) ] ?? '';
+					if ( $bundled ) {
+						$photo_src = get_template_directory_uri() . '/assets/images/team/' . $bundled;
+					}
+				}
 				?>
 				<li class="t-team__card">
 					<figure class="t-team__photo">

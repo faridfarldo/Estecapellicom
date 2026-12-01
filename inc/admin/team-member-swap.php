@@ -36,14 +36,6 @@ function estecapelli_team_swap_map() {
 }
 
 /**
- * Name => bundled portrait file in assets/images/team/. Filled only into rows
- * whose photo and photo URL are both empty.
- */
-function estecapelli_team_photo_map() {
-	return array( 'Sandra' => 'sandra.webp' );
-}
-
-/**
  * Apply the swap. Returns the number of member rows changed.
  */
 function estecapelli_run_team_swap() {

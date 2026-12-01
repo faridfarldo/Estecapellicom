@@ -2988,3 +2988,16 @@ function estecapelli_doctor_display_position( $name, $position ) {
 
 	return $labels[ $lang ] ?? $labels['en'];
 }
+
+/**
+ * Team member name => bundled portrait file in assets/images/team/.
+ *
+ * Used by the Our Team grid (template-parts/sections/team.php) when a card has
+ * no uploaded photo or photo URL, and by the admin runner that fills the URL
+ * into the live rows. Front end and admin both load this file.
+ *
+ * @return string[]
+ */
+function estecapelli_team_photo_map() {
+	return array( 'Sandra' => 'sandra.webp' );
+}
