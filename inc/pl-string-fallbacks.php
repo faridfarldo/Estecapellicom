@@ -162,7 +162,7 @@ function estecapelli_pl_gettext_fallback( $translation, $text, $domain ) {
 			'Get a free consultation — leave your details and we will reach out.' => 'Uzyskaj bezpłatną konsultację — zostaw swoje dane, a my się odezwiemy.',
 			'Leave your details and a medical consultant will get back to you shortly — no obligation.' => 'Zostaw swoje dane, a konsultant medyczny wkrótce się odezwie — bez zobowiązań.',
 			'Speak with our medical team — free, no obligation. Get a personalized plan based on your goals.' => 'Porozmawiaj z naszym zespołem medycznym — bezpłatnie i bez zobowiązań. Otrzymaj spersonalizowany plan oparty na Twoich celach.',
-			'Medical Director & Co-founder' => 'Naczelny lekarz i współzałożyciel',
+			'Medical Director & Co-Founder' => 'Dyrektor medyczny i współzałożyciel',
 			'Our Expertise' => 'Nasze specjalizacje',
 			'Ready to start your transformation?' => 'Gotowy na swoją przemianę?',
 

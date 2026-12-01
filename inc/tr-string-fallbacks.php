@@ -37,6 +37,7 @@ function estecapelli_tr_gettext_fallback( $translation, $text, $domain ) {
 	static $strings = null;
 	if ( null === $strings ) {
 		$strings = array(
+			'Medical Director & Co-Founder' => 'Tıbbi Direktör ve Kurucu Ortak',
 			// Journal / blog UI.
 			'From the Journal' => 'Dergiden',
 			'Research, results and recovery — written by our team.' => 'Araştırma, sonuçlar ve iyileşme — ekibimiz tarafından yazıldı.',

@@ -73,6 +73,10 @@ while ( have_posts() ) :
 		$credentials = is_array( $profile['credentials'] ?? null ) ? $profile['credentials'] : $credentials;
 	}
 
+	if ( function_exists( 'estecapelli_doctor_display_position' ) ) {
+		$position = estecapelli_doctor_display_position( $name, $position );
+	}
+
 	$is_turkish_profile = function_exists( 'estecapelli_is_turkish_request' ) && estecapelli_is_turkish_request();
 
 	// Build the profile section payload the shared renderer expects, then load

@@ -16,6 +16,9 @@
  * Name and photo URL are ACFML "Copy" fields, so writing the same values in
  * every language matches what a save of the English page would copy anyway.
  *
+ * It also gives a card its bundled portrait (see estecapelli_team_photo_map())
+ * when that card has no photo at all — never over an uploaded or set photo.
+ *
  * @package Estecapelli
  */
 
@@ -24,12 +27,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'ESTECAPELLI_TEAM_SWAP_VERSION' ) ) {
-	define( 'ESTECAPELLI_TEAM_SWAP_VERSION', '2026-11-18.1' );
+	define( 'ESTECAPELLI_TEAM_SWAP_VERSION', '2026-12-01.1' );
 }
 
 /** Old name => new name. Polish consultant Natalia is replaced by Sandra. */
 function estecapelli_team_swap_map() {
 	return array( 'Natalia' => 'Sandra' );
+}
+
+/**
+ * Name => bundled portrait file in assets/images/team/. Filled only into rows
+ * whose photo and photo URL are both empty.
+ */
+function estecapelli_team_photo_map() {
+	return array( 'Sandra' => 'sandra.webp' );
 }
 
 /**
@@ -62,6 +73,36 @@ function estecapelli_run_team_swap() {
 			update_post_meta( $post_id, $prefix . '_name', $new_name );
 			update_post_meta( $post_id, $prefix . '_photo_url', '' );
 			update_post_meta( $post_id, $prefix . '_photo', '' );
+			clean_post_cache( $post_id );
+			++$changed;
+		}
+	}
+
+	foreach ( estecapelli_team_photo_map() as $name => $file ) {
+		$url  = get_template_directory_uri() . '/assets/images/team/' . $file;
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT pm.post_id, pm.meta_key FROM {$wpdb->postmeta} pm
+				 INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+				 WHERE pm.meta_key LIKE %s AND pm.meta_value = %s
+				   AND p.post_type = 'page' AND p.post_status <> 'trash'",
+				$wpdb->esc_like( 'page_sections_' ) . '%' . $wpdb->esc_like( '_members_' ) . '%' . $wpdb->esc_like( '_name' ),
+				$name
+			)
+		);
+
+		foreach ( (array) $rows as $row ) {
+			if ( ! preg_match( '/^(page_sections_\d+_members_\d+)_name$/', $row->meta_key, $m ) ) {
+				continue;
+			}
+			$prefix  = $m[1];
+			$post_id = (int) $row->post_id;
+			if ( '' !== (string) get_post_meta( $post_id, $prefix . '_photo', true ) ||
+				'' !== (string) get_post_meta( $post_id, $prefix . '_photo_url', true ) ) {
+				continue;
+			}
+
+			update_post_meta( $post_id, $prefix . '_photo_url', $url );
 			clean_post_cache( $post_id );
 			++$changed;
 		}
@@ -101,6 +142,6 @@ function estecapelli_team_swap_notice() {
 	printf(
 		'<div class="notice notice-%s is-dismissible"><p>%s</p></div>',
 		$changed ? 'success' : 'warning',
-		esc_html( sprintf( 'Our Team: Natalia replaced by Sandra on %d page rows.', (int) $changed ) )
+		esc_html( sprintf( 'Our Team: %d team-member rows updated (name swap / missing portrait).', (int) $changed ) )
 	);
 }

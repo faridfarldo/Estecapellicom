@@ -378,7 +378,7 @@ function estecapelli_ro_gettext_fallback( $translation, $text, $domain ) {
 			'Aesthetic Excellence, Backed by Medical Trust.' => 'Excelență estetică, susținută de încredere medicală.',
 			"From hair restoration to plastic, dental and non-surgical aesthetics — Estecapelli's board-certified doctors deliver hospital-grade care with the precision your transformation deserves." => 'De la restaurarea părului la chirurgie plastică, tratamente dentare și estetică non-chirurgicală — medicii specialiști ai Estecapelli oferă îngrijire de nivel spitalicesc, cu precizia pe care transformarea ta o merită.',
 			'Dr. Mehmet Hanifi Kutlar' => 'Dr. Mehmet Hanifi Kutlar',
-			'Medical Director & Co-founder' => 'Medic-șef și cofondator',
+			'Medical Director & Co-Founder' => 'Director medical și cofondator',
 			'15+ years in aesthetic medicine' => 'Peste 15 ani în medicina estetică',
 			'ACCREDITED CLINIC' => 'CLINICĂ ACREDITATĂ',
 			'Ministry of Health Licensed' => 'Autorizată de Ministerul Sănătății',

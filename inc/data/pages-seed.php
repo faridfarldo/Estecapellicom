@@ -749,7 +749,7 @@ if ( ! function_exists( 'estecapelli_pages_seed' ) ) {
 							array( 'photo' => '', 'photo_url' => get_template_directory_uri() . '/assets/images/team/melissa.webp', 'name' => __( 'Melissa', 'estecapelli' ), 'role' => '', 'languages' => array(
 								array( 'country' => 'it', 'label' => __( 'Italian', 'estecapelli' ) ),
 							) ),
-							array( 'photo' => '', 'photo_url' => '', 'name' => __( 'Sandra', 'estecapelli' ), 'role' => '', 'languages' => array(
+							array( 'photo' => '', 'photo_url' => get_template_directory_uri() . '/assets/images/team/sandra.webp', 'name' => __( 'Sandra', 'estecapelli' ), 'role' => '', 'languages' => array(
 								array( 'country' => 'pl', 'label' => __( 'Polish', 'estecapelli' ) ),
 							) ),
 							array( 'photo' => '', 'photo_url' => get_template_directory_uri() . '/assets/images/team/cynthia.webp', 'name' => __( 'Cynthia', 'estecapelli' ), 'role' => '', 'languages' => array(
@@ -786,7 +786,7 @@ if ( ! function_exists( 'estecapelli_pages_seed' ) ) {
 							array(
 								'photo'      => '',
 								'name'       => __( 'Dr. Mehmet Hanifi Kutlar', 'estecapelli' ),
-								'position'   => __( 'Medical Director & Co-founder', 'estecapelli' ),
+								'position'   => __( 'Medical Director & Co-Founder', 'estecapelli' ),
 								'resume_url' => home_url( '/en/about-us/our-doctors/mehmet-hanifi-kutlar' ),
 							),
 							array(

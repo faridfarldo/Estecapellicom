@@ -133,6 +133,9 @@ $initials = static function ( $name ) {
 				$name = $m['name'] ?? '';
 				if ( ! $name ) { continue; }
 				$position = $m['position']   ?? '';
+				if ( function_exists( 'estecapelli_doctor_display_position' ) ) {
+					$position = estecapelli_doctor_display_position( $name, $position );
+				}
 				$photo    = $m['photo']      ?? array();
 				$resume   = $m['resume_url'] ?? '';
 				?>

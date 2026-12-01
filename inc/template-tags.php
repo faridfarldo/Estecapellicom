@@ -1170,7 +1170,7 @@ if ( ! function_exists( 'estecapelli_home_hero_defaults' ) ) {
 			'doctor'     => array(
 				'image'    => get_template_directory_uri() . '/assets/images/doctors/mehmet-hanifi-kutlar.jpg',
 				'name'     => __( 'Dr. Mehmet Hanifi Kutlar', 'estecapelli' ),
-				'role'     => __( 'Medical Director & Co-founder', 'estecapelli' ),
+				'role'     => __( 'Medical Director & Co-Founder', 'estecapelli' ),
 				'subline'  => __( '15+ years in aesthetic medicine', 'estecapelli' ),
 			),
 			'credential' => array(
@@ -2949,4 +2949,42 @@ if ( ! function_exists( 'estecapelli_wrap_content_tables' ) ) {
  */
 function estecapelli_retired_doctor_slugs() {
 	return array( 'op-dr-ali-durmus', 'op-dr-hasan-celik' );
+}
+
+/**
+ * Mehmet Hanifi Kutlar's title, fixed at render time in every language.
+ *
+ * His title is "Medical Director & Co-Founder" (user decision, 2026-12-01). The
+ * doctor posts on live still hold the older "Hair Transplant Specialist &
+ * Co-Founder", and the doctor importers never overwrite a live position, so
+ * the roster and the profile page swap it here instead. Matching is by name,
+ * so the static roster fallback is covered as well as the doctor posts.
+ *
+ * @param string $name     Doctor name as displayed.
+ * @param string $position Position as stored.
+ * @return string
+ */
+function estecapelli_doctor_display_position( $name, $position ) {
+	if ( false === stripos( (string) $name, 'Kutlar' ) ) {
+		return $position;
+	}
+
+	$labels = array(
+		'en' => 'Medical Director & Co-Founder',
+		'tr' => 'Tıbbi Direktör ve Kurucu Ortak',
+		'fr' => 'Directeur médical et cofondateur',
+		'it' => 'Direttore medico e cofondatore',
+		'es' => 'Director médico y cofundador',
+		'pt' => 'Diretor médico e cofundador',
+		'pl' => 'Dyrektor medyczny i współzałożyciel',
+		'ro' => 'Director medical și cofondator',
+	);
+
+	$lang = function_exists( 'estecapelli_request_language_code' ) ? estecapelli_request_language_code() : '';
+	if ( '' === $lang ) {
+		$lang = strtolower( (string) apply_filters( 'wpml_current_language', null ) );
+		$lang = 'pt-pt' === $lang ? 'pt' : $lang;
+	}
+
+	return $labels[ $lang ] ?? $labels['en'];
 }

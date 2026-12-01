@@ -42,6 +42,7 @@ function estecapelli_fr_gettext_fallback( $translation, $text, $domain ) {
 	}
 
 	$strings = array(
+		'Medical Director & Co-Founder'           => 'Directeur médical et cofondateur',
 		// Journal / blog UI.
 		'From the Journal'                        => 'Le journal',
 		'Research, results and recovery — written by our team.' => 'Recherche, résultats et convalescence — écrits par notre équipe.',
