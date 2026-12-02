@@ -89,9 +89,22 @@ function estecapelli_redirect_renamed_blog_slugs() {
 	if ( ! $request ) {
 		return;
 	}
-	$path = trim( (string) strtok( $request, '?' ), '/' );
+	$path  = trim( (string) strtok( $request, '?' ), '/' );
+	$moved = estecapelli_renamed_blog_slug_map();
 
-	$moved = array(
+	if ( isset( $moved[ $path ] ) ) {
+		wp_safe_redirect( home_url( $moved[ $path ] ), 301 );
+		exit;
+	}
+}
+
+/**
+ * Explicit 301s, keyed by request path without leading/trailing slashes.
+ *
+ * @return array<string,string>
+ */
+function estecapelli_renamed_blog_slug_map() {
+	return array(
 		'es/blog/i-pazienti-diabetici-possono-sottoporsi-a-un-trapianto-di-capelli' => '/es/blog/los-pacientes-diabeticos-pueden-someterse-a-un-trasplante-capilar/',
 		'it/blog/greffe-de-cheveux-sans-rasage'                                     => '/it/blog/trapianto-di-capelli-senza-rasatura/',
 		// Straight to the surviving article. This used to point at the Polish
@@ -136,13 +149,38 @@ function estecapelli_redirect_renamed_blog_slugs() {
 		'pl/blog/przeszczep-wlosow-u-pacjentow-hiv-pozytywnych-w-turcji'            => '/pl/blog/przeszczep-wlosow-u-pacjentow-hiv-pozytywnych/',
 		'pt/blog/transplante-capilar-para-pacientes-hiv-positivos-na-turquia'       => '/pt/blog/transplante-capilar-para-pacientes-hiv-positivos/',
 		'ro/blog/transplant-de-par-pentru-pacientii-hiv-pozitivi-in-turcia'         => '/ro/blog/transplant-de-par-pentru-pacientii-hiv-pozitivi/',
-	);
 
-	if ( isset( $moved[ $path ] ) ) {
-		wp_safe_redirect( home_url( $moved[ $path ] ), 301 );
-		exit;
-	}
+		// The merge left one post behind (ID 7123 on live): the old Turkish
+		// article under its old French slug, outside any WPML translation
+		// group, so it fell back to English and answered 200 here with Turkish
+		// text. Same destination as the rest of the group.
+		'en/blog/greffe-de-cheveux-pour-patients-seropositifs-en-turquie'           => '/en/blog/hair-transplant-for-hiv-positive-patients/',
+	);
 }
+
+/**
+ * Keep redirected posts out of the Rank Math sitemap.
+ *
+ * A post whose public address is a source in the map above is not a page
+ * anyone should land on; listing it only earns a "Page with redirect" warning
+ * in Search Console.
+ */
+add_filter(
+	'rank_math/sitemap/entry',
+	static function ( $url, $type, $post ) {
+		if ( 'post' !== $type || ! $post instanceof WP_Post || empty( $url['loc'] ) ) {
+			return $url;
+		}
+		$map  = estecapelli_renamed_blog_slug_map();
+		$path = trim( (string) wp_parse_url( $url['loc'], PHP_URL_PATH ), '/' );
+		if ( isset( $map[ $path ] ) || isset( $map[ 'en/' . $path ] ) ) {
+			return false;
+		}
+		return $url;
+	},
+	10,
+	3
+);
 
 add_action( 'template_redirect', 'estecapelli_handle_legacy_redirects', 1 );
 function estecapelli_handle_legacy_redirects() {
