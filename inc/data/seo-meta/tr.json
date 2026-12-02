@@ -1,0 +1,181 @@
+{
+	"/tr/sac-ekimi": {
+		"k": "saç ekimi",
+		"t": "Saç Ekimi: Safir FUE, DHI ve Exosome FUE | Estecapelli",
+		"d": "Saç ekimi Estecapelli'de Safir FUE, DHI ve Exosome FUE yöntemleriyle, deneyimli uzmanlar tarafından planlanır. Ücretsiz saç analizinizi isteyin."
+	},
+	"/tr/sac-ekimi/safir-fue-sac-ekimi": {
+		"k": "safir fue saç ekimi",
+		"t": "Safir FUE Saç Ekimi: Yöntem ve Süreç | Estecapelli",
+		"d": "Safir FUE saç ekimi, safir uçlarla daha ince kanallar açarak sık yerleşim ve hızlı iyileşmeyi hedefler. Nasıl uygulandığını ve kimlere uygun olduğunu öğrenin."
+	},
+	"/tr/sac-ekimi/dhi-sac-ekimi": {
+		"k": "dhi saç ekimi",
+		"t": "DHI Saç Ekimi: Tıraşsız Uygulama | Estecapelli",
+		"d": "DHI saç ekimi, greftleri Choi kalemleriyle doğrudan yerleştirerek açıyı ve saç çizgisini hassas planlar; çoğu zaman tıraş gerekmez. Adımları inceleyin."
+	},
+	"/tr/sac-ekimi/exosome-fue-sac-ekimi": {
+		"k": "exosome saç ekimi",
+		"t": "Exosome Saç Ekimi: FUE ve Exosome Desteği | Estecapelli",
+		"d": "Exosome saç ekimi, FUE yöntemini exosome tedavisiyle birleştirerek greftlerin tutunmasını ve iyileşmeyi destekler. Nasıl uygulandığını öğrenin."
+	},
+	"/tr/sac-ekimi/kadin-sac-ekimi": {
+		"k": "kadın saç ekimi",
+		"t": "Kadın Saç Ekimi: Tıraşsız FUE Seçeneği | Estecapelli",
+		"d": "Kadın saç ekimi, seyrelen bölgeleri ve saç çizgisini çoğu zaman tıraş gerektirmeden onarır. Nedenleri, uygunluğu, teknikleri ve iyileşme sürecini öğrenin."
+	},
+	"/tr/sac-ekimi/sakal-ekimi": {
+		"k": "sakal ekimi",
+		"t": "Sakal Ekimi: Daha Dolgun ve Düzenli Sakal | Estecapelli",
+		"d": "Sakal ekimi, seyrek bölgeleri FUE greftleriyle doldurarak sakal hattını yeniden şekillendirir. İşlem adımlarını ve iyileşme sürecini inceleyin."
+	},
+	"/tr/sac-ekimi/kas-ekimi": {
+		"k": "kaş ekimi",
+		"t": "Kaş Ekimi: Tek Tel Greftle Doğal Kaşlar | Estecapelli",
+		"d": "Kaş ekimi, seyrek veya ince kaşları doğal açılarla yerleştirilen tek telli greftlerle onarır. Uygulamayı, iyileşme sürecini ve beklentileri öğrenin."
+	},
+	"/tr/sac-ekimi/sac-mezoterapisi": {
+		"k": "saç mezoterapisi",
+		"t": "Saç Mezoterapisi: Saç Dökülmesine Destek | Estecapelli",
+		"d": "Saç mezoterapisi, vitamin ve besin değerlerini saçlı deriye ulaştırarak dökülmeyi yavaşlatmaya yardımcı olur. Seansların nasıl ilerlediğini inceleyin."
+	},
+	"/tr/sac-ekimi/vita-tedavisi": {
+		"k": "vita tedavisi",
+		"t": "VITA Tedavisi: Seyrelen Saçlar İçin Destek | Estecapelli",
+		"d": "VITA tedavisi, saçlı deriyi destekleyerek saç telinin gücünü ve yoğunluğunu artırmaya yardımcı olur; tek başına ya da ekim sonrası uygulanır. Öğrenin."
+	},
+	"/tr/sac-ekimi/tricholab": {
+		"k": "saç analizi",
+		"t": "TrichoLab Saç Analizi: Dökülmenizi Tanıyın | Estecapelli",
+		"d": "TrichoLab'da saç analizi; saçlı derinizi, donör bölgenizi ve dökülme tipinizi ölçerek tedavi planınızı verilere dayandırır. Analizin kapsamını inceleyin."
+	},
+	"/tr/sac-ekimi/sac-ekim-oncesi-donem": {
+		"k": "saç ekimi öncesi",
+		"t": "Saç Ekimi Öncesi: Hazırlık İçin 10 Adım | Estecapelli",
+		"d": "Saç ekimi öncesi birkaç basit adım iyileşmeyi destekler: ilaçlar, alkol, sigara, saç bakımı ve yanınıza almanız gerekenler. Rehberin tamamını okuyun."
+	},
+	"/tr/sac-ekimi/sac-ekimi-sonrasi-donem": {
+		"k": "saç ekimi sonrası",
+		"t": "Saç Ekimi Sonrası: Gün Gün İyileşme Rehberi | Estecapelli",
+		"d": "Saç ekimi sonrası süreci gün gün anlatıyoruz: yıkama, uyku, şişlik, şok dökülme ve yeni saçların ne zaman çıktığı. Bakım rehberimizi inceleyin."
+	},
+	"/tr/estetik-cerrahi": {
+		"k": "estetik cerrahi",
+		"t": "Estetik Cerrahi: Yüz ve Vücut Estetiği | Estecapelli",
+		"d": "Estetik cerrahi alanında burun estetiği, BBL, liposuction, karın germe, meme ve yüz estetiği İstanbul'da planlanır. Ücretsiz ön görüşme için başvurun."
+	},
+	"/tr/estetik-cerrahi/burun-estetigi": {
+		"k": "burun estetiği",
+		"t": "Burun Estetiği: Yüzle Uyumlu Planlama | Estecapelli",
+		"d": "Burun estetiği, burnu yüz oranlarıyla uyumlu hale getirir ve nefes almayı kolaylaştırabilir. Teknikleri ve iyileşme sürecini öğrenin, randevu alın."
+	},
+	"/tr/estetik-cerrahi/bbl": {
+		"k": "bbl ameliyatı",
+		"t": "BBL Ameliyatı: Brezilya Popo Estetiği | Estecapelli",
+		"d": "BBL ameliyatı, kendi yağınızla liposuction ve yağ transferi yaparak kalça ve basen hattını şekillendirir. İşlemi, iyileşmeyi ve güvenlik adımlarını inceleyin."
+	},
+	"/tr/estetik-cerrahi/meme-estetigi-gogus-estetigi": {
+		"k": "meme estetiği",
+		"t": "Meme Estetiği: Büyütme, Dikleştirme, Küçültme | Estecapelli",
+		"d": "Meme estetiği; büyütme, dikleştirme ve küçültme seçeneklerini vücut yapınıza ve beklentinize göre planlar. İmplantları, teknikleri ve iyileşmeyi öğrenin."
+	},
+	"/tr/estetik-cerrahi/liposuction": {
+		"k": "liposuction",
+		"t": "Liposuction: Bölgesel Yağ Aldırma | Estecapelli",
+		"d": "Liposuction, diyet ve egzersize direnen bölgesel yağları alarak vücut hatlarını şekillendirir. Uygulanan bölgeleri, iyileşme süresini ve hazırlığı öğrenin."
+	},
+	"/tr/estetik-cerrahi/karin-germe-ameliyati": {
+		"k": "karın germe ameliyatı",
+		"t": "Karın Germe Ameliyatı: Abdominoplasti | Estecapelli",
+		"d": "Karın germe ameliyatı, sarkan deriyi alır ve karın kaslarını sıkılaştırarak daha düz bir karın hedefler. Kimlere uygun olduğunu ve iyileşme sürecini inceleyin."
+	},
+	"/tr/estetik-cerrahi/yuz-ve-boyun-germe-ameliyati": {
+		"k": "yüz germe",
+		"t": "Yüz Germe ve Boyun Germe Ameliyatı | Estecapelli",
+		"d": "Yüz germe ameliyatı, yüz ve boyundaki sarkmaları toparlayarak dinlenmiş bir görünüm hedefler. Teknikleri ve iyileşme sürecini öğrenin, randevu alın."
+	},
+	"/tr/estetik-cerrahi/jinekomasti": {
+		"k": "jinekomasti ameliyatı",
+		"t": "Jinekomasti Ameliyatı: Erkek Göğüs Estetiği | Estecapelli",
+		"d": "Jinekomasti ameliyatı, erkeklerde büyümüş meme dokusunu azaltarak daha düz bir göğüs hattı hedefler. Nedenleri, işlemi ve iyileşme süresini öğrenin."
+	},
+	"/tr/estetik-cerrahi/obezite-ameliyatlari-bariatrik-cerrahi-ve-mide-balonu": {
+		"k": "obezite ameliyatı",
+		"t": "Obezite Ameliyatı: Tüp Mide ve Mide Balonu | Estecapelli",
+		"d": "Obezite ameliyatı seçenekleri arasında tüp mide, gastrik bypass ve mide balonu yer alır. Kimlerin uygun olduğunu, iyileşmeyi ve ameliyat sonrası yaşamı öğrenin."
+	},
+	"/tr/dis-tedavisi": {
+		"k": "diş tedavisi",
+		"t": "Diş Tedavisi: İmplant ve Gülüş Tasarımı | Estecapelli",
+		"d": "Diş tedavisi Estecapelli'de implant, lamina ve Hollywood gülüşü uygulamalarıyla kişiye özel planlanır. Ücretsiz muayene için randevu alın."
+	},
+	"/tr/dis-tedavisi/dis-implanti": {
+		"k": "diş implantı",
+		"t": "Diş İmplantı: Eksik Dişler İçin Kalıcı Çözüm | Estecapelli",
+		"d": "Diş implantı, eksik dişlerin yerine sabit ve doğal görünümlü bir yapı sağlar. İşlem adımlarını, iyileşme süresini, implant seçeneklerini ve bakımı öğrenin."
+	},
+	"/tr/dis-tedavisi/hollywood-gulusu": {
+		"k": "hollywood gülüşü",
+		"t": "Hollywood Gülüşü: Lamina ile Gülüş Tasarımı | Estecapelli",
+		"d": "Hollywood gülüşü, lamina veya kronlarla parlak ve düzenli bir gülüş tasarlar. Kullanılan materyalleri, tedavi adımlarını, kullanım süresini ve bakımı öğrenin."
+	},
+	"/tr/hakkimizda": {
+		"k": "saç ekimi kliniği",
+		"t": "Hakkımızda: İstanbul'da Saç Ekimi Kliniği | Estecapelli",
+		"d": "Estecapelli, İstanbul'da saç ekimi kliniği olarak saç restorasyonu, estetik cerrahi ve diş tedavisi sunar. Deneyimli doktorlarımızı ve ekibimizi tanıyın."
+	},
+	"/tr/hakkimizda/doktorlarimiz": {
+		"k": "saç ekimi doktorları",
+		"t": "Saç Ekimi Doktorları ve Cerrahlarımız | Estecapelli",
+		"d": "Saç ekimi doktorları ve estetik cerrahlarımızla tanışın. Her doktorun özgeçmişini, eğitimini ve uzmanlık alanlarını ücretsiz görüşmenizden önce inceleyin."
+	},
+	"/tr/hakkimizda/ekibimiz": {
+		"k": "hasta danışmanları",
+		"t": "Hasta Danışmanları: Ekibimizle Tanışın | Estecapelli",
+		"d": "Hasta danışmanları ekibimiz ilk sorunuzdan tedavinin sonuna kadar her adımda yanınızda olur. Estecapelli ekibini yakından tanıyın ve bize ulaşın."
+	},
+	"/tr/iletisim": {
+		"k": "estecapelli iletişim",
+		"t": "Estecapelli İletişim: Ücretsiz Ön Görüşme İstanbul",
+		"d": "Estecapelli iletişim kanalları: saç ekimi, estetik cerrahi veya diş tedavisi için form, telefon ya da WhatsApp ile bize ulaşın, ücretsiz ön görüşme alın."
+	},
+	"/tr/blog": {
+		"k": "saç ekimi blog",
+		"t": "Saç Ekimi Blog: Uzman Rehberler ve Bilgiler | Estecapelli",
+		"d": "Estecapelli saç ekimi blog sayfası: teknikler, iyileşme, saç dökülmesi ve tedavi süreçleri hakkında medikal ekibimizin hazırladığı rehberleri okuyun."
+	},
+	"/tr/blog/category/sac-ekimi": {
+		"k": "saç ekimi yazıları",
+		"t": "Saç Ekimi Yazıları ve Rehberler | Estecapelli Blog",
+		"d": "Saç ekimi yazıları: yöntemler, uygunluk, iyileşme süreci ve bakım hakkında medikal ekibimizin hazırladığı içerikler. Güncel rehberleri okuyun."
+	},
+	"/tr/blog/category/sakal-ekimi": {
+		"k": "sakal ekimi yazıları",
+		"t": "Sakal Ekimi Yazıları ve Rehberler | Estecapelli Blog",
+		"d": "Sakal ekimi yazıları: işlemin nasıl yapıldığı, iyileşme süreci ve bakım önerileri hakkında medikal ekibimizin hazırladığı rehberleri okuyun."
+	},
+	"/tr/gizlilik-politikasi": {
+		"k": "gizlilik politikası",
+		"t": "Gizlilik Politikası | Estecapelli",
+		"d": "Estecapelli gizlilik politikası: hangi kişisel verileri topladığımızı, neden işlediğimizi, ne kadar sakladığımızı ve haklarınızı nasıl kullanacağınızı okuyun."
+	},
+	"/tr/cerez-politikasi": {
+		"k": "çerez politikası",
+		"t": "Çerez Politikası | Estecapelli",
+		"d": "Estecapelli çerez politikası: web sitemizin hangi çerezleri kullandığını, ne işe yaradıklarını ve onayınızı nasıl yönetebileceğinizi okuyun."
+	},
+	"/tr/kullanim-kosullari": {
+		"k": "kullanım koşulları",
+		"t": "Kullanım Koşulları | Estecapelli",
+		"d": "Estecapelli kullanım koşulları; web sitemizin kullanımı, ön görüşmeler ve sunduğumuz bilgiler için geçerli kuralları açıklar. Koşulları okuyun."
+	},
+	"/tr/kvkk-aydinlatma-metni": {
+		"k": "kvkk aydınlatma metni",
+		"t": "KVKK Aydınlatma Metni | Estecapelli",
+		"d": "Estecapelli KVKK aydınlatma metni, kişisel verilerinizi 6698 sayılı Kanun kapsamında nasıl işlediğimizi ve haklarınızı nasıl kullanacağınızı açıklar."
+	},
+	"@doctor": {
+		"t": "{name}: {position} | Estecapelli",
+		"d": "{name}, Estecapelli İstanbul'da {position}. Özgeçmişini, eğitimini ve uzmanlık alanlarını inceleyin, ücretsiz ön görüşme için randevu alın."
+	}
+}
