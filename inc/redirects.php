@@ -159,11 +159,17 @@ function estecapelli_renamed_blog_slug_map() {
 }
 
 /**
- * Keep redirected posts out of the Rank Math sitemap.
+ * Make every Rank Math sitemap entry the page's real, final address.
  *
- * A post whose public address is a source in the map above is not a page
- * anyone should land on; listing it only earns a "Page with redirect" warning
- * in Search Console.
+ * 1. Rank Math builds some post URLs itself instead of asking get_permalink(),
+ *    so newer English articles were listed at /blog/{slug}/ — a 301 to the
+ *    canonical /en/blog/{slug}. Each entry now takes the theme's permalink,
+ *    the same address the page declares as canonical.
+ * 2. A post or page whose address is a source in the redirect map above (the
+ *    retired Chief Physician page, the stray HIV leftover) is dropped: it is
+ *    not a page anyone should land on, and listing it only earns a "Page with
+ *    redirect" warning in Search Console. Entries Rank Math listed without
+ *    their language directory are matched under every language.
  */
 add_filter(
 	'rank_math/sitemap/entry',
@@ -171,16 +177,36 @@ add_filter(
 		if ( 'post' !== $type || ! $post instanceof WP_Post || empty( $url['loc'] ) ) {
 			return $url;
 		}
-		$map  = estecapelli_renamed_blog_slug_map();
-		$path = trim( (string) wp_parse_url( $url['loc'], PHP_URL_PATH ), '/' );
-		if ( isset( $map[ $path ] ) || isset( $map[ 'en/' . $path ] ) ) {
-			return false;
+
+		$map = estecapelli_renamed_blog_slug_map();
+		foreach ( array( $url['loc'], (string) get_permalink( $post ) ) as $loc ) {
+			$path = trim( (string) wp_parse_url( $loc, PHP_URL_PATH ), '/' );
+			if ( '' === $path ) {
+				continue;
+			}
+			if ( isset( $map[ $path ] ) ) {
+				return false;
+			}
+			foreach ( estecapelli_indexed_languages() as $lang ) {
+				if ( isset( $map[ $lang . '/' . $path ] ) ) {
+					return false;
+				}
+			}
+		}
+
+		$permalink = (string) get_permalink( $post );
+		if ( '' !== $permalink && 0 === strpos( $permalink, estecapelli_unfiltered_home_url() ) ) {
+			$url['loc'] = $permalink;
 		}
 		return $url;
 	},
 	10,
 	3
 );
+
+// Sitemaps are small here, and a cached copy would keep serving the old
+// /blog/ addresses until some post happened to be saved.
+add_filter( 'rank_math/sitemap/enable_caching', '__return_false' );
 
 add_action( 'template_redirect', 'estecapelli_handle_legacy_redirects', 1 );
 function estecapelli_handle_legacy_redirects() {
