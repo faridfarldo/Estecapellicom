@@ -50,6 +50,28 @@ function estecapelli_content_mutations_enabled() {
 	return true === ESTECAPELLI_ENABLE_CONTENT_MUTATIONS;
 }
 
+/**
+ * Importer switch — closed (2026-12-02).
+ *
+ * Every importer and one-off runner (page/treatment/doctor/blog importers,
+ * New Doctors, Homepage Pages, Team Member Swap, Blog Language Fix) is off:
+ * no Tools entry, no admin-post handler and no auto-run on a version bump,
+ * whatever ESTECAPELLI_ENABLE_CONTENT_MUTATIONS says. Content is edited in
+ * wp-admin now, and a re-import would revert those edits.
+ *
+ * To reopen, add to wp-config.php (and remove again when finished):
+ *     define( 'ESTECAPELLI_ENABLE_IMPORTERS', true );
+ * The bulk importers additionally still need ESTECAPELLI_ENABLE_CONTENT_MUTATIONS.
+ */
+if ( ! defined( 'ESTECAPELLI_ENABLE_IMPORTERS' ) ) {
+	define( 'ESTECAPELLI_ENABLE_IMPORTERS', false );
+}
+
+/** Whether the importers and one-off runners are loaded. */
+function estecapelli_importers_enabled() {
+	return true === ESTECAPELLI_ENABLE_IMPORTERS;
+}
+
 require get_template_directory() . '/inc/db-error-display.php';
 require get_template_directory() . '/inc/indexed-urls.php';
 require get_template_directory() . '/inc/template-tags.php';
@@ -109,23 +131,6 @@ if ( is_admin() ) {
 	require get_template_directory() . '/inc/admin/translation-lock-diagnostic.php';
 	require get_template_directory() . '/inc/admin/translation-save-recorder.php';
 
-	/*
-	 * Homepage Pages setup. Not behind ESTECAPELLI_ENABLE_CONTENT_MUTATIONS: it
-	 * creates the Page each language root needs before Rank Math has anywhere to
-	 * store a title or meta description, and it only ever fills blanks — no
-	 * importer runs, and no authored content is replaced.
-	 */
-	require get_template_directory() . '/inc/admin/home-pages-setup.php';
-
-	// New doctors: same fill-blanks-only reasoning. It creates a doctor's
-	// missing translations and applies the roster order; it never rewrites an
-	// existing profile.
-	require get_template_directory() . '/inc/admin/import-new-doctors.php';
-
-	// Team member swap (Natalia → Sandra): renames only the matching rows on
-	// the live Our Team pages and clears that card's photo.
-	require get_template_directory() . '/inc/admin/team-member-swap.php';
-
 	// SEO Meta Sync: copies inc/data/seo-meta/*.json into empty Rank Math
 	// fields so the copy shows in the editor. Fill-blanks only.
 	require get_template_directory() . '/inc/admin/seo-meta-sync.php';
@@ -156,15 +161,22 @@ if ( is_admin() && defined( 'ESTECAPELLI_ENABLE_BLOG_REPAIR' ) && true === ESTEC
 	require get_template_directory() . '/inc/admin/blog-repair.php';
 }
 
-/**
- * Blog language fix — the two TR articles showing Spanish text. Manual button
- * only, four posts by ID, no auto-run; safe to load outside the content lock.
+/*
+ * One-off runners, all already applied on live: Homepage Pages (creates the
+ * per-language Home pages), New Doctors (translates doctors added later and
+ * applies the roster order), Team Member Swap (Natalia → Sandra) and the Blog
+ * Language Fix (two TR articles showing Spanish). Fill-blanks only, but closed
+ * with the importers — see ESTECAPELLI_ENABLE_IMPORTERS.
  */
-if ( is_admin() ) {
+if ( is_admin() && estecapelli_importers_enabled() ) {
+	require get_template_directory() . '/inc/admin/home-pages-setup.php';
+	require get_template_directory() . '/inc/admin/import-new-doctors.php';
+	require get_template_directory() . '/inc/admin/team-member-swap.php';
 	require get_template_directory() . '/inc/admin/repair-blog-crossed-languages.php';
 }
 
-if ( is_admin() && estecapelli_content_mutations_enabled() ) {
+// Bulk importers: both switches.
+if ( is_admin() && estecapelli_importers_enabled() && estecapelli_content_mutations_enabled() ) {
 	require get_template_directory() . '/inc/admin/import-database-guard.php';
 	require get_template_directory() . '/inc/admin/import-treatments.php';
 	require get_template_directory() . '/inc/admin/import-fr-hair-treatments.php';
