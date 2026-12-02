@@ -125,6 +125,10 @@ if ( is_admin() ) {
 	// Team member swap (Natalia → Sandra): renames only the matching rows on
 	// the live Our Team pages and clears that card's photo.
 	require get_template_directory() . '/inc/admin/team-member-swap.php';
+
+	// SEO Meta Sync: copies inc/data/seo-meta/*.json into empty Rank Math
+	// fields so the copy shows in the editor. Fill-blanks only.
+	require get_template_directory() . '/inc/admin/seo-meta-sync.php';
 }
 
 /**
