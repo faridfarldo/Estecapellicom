@@ -53,8 +53,10 @@ function estecapelli_content_mutations_enabled() {
 /**
  * Importer switch — closed (2026-12-02).
  *
- * Every importer and one-off runner (page/treatment/doctor/blog importers,
- * New Doctors, Homepage Pages, Team Member Swap, Blog Language Fix) is off:
+ * Every importer, one-off runner and import-era report (page/treatment/
+ * doctor/blog importers, New Doctors, Homepage Pages, Team Member Swap, Blog
+ * Language Fix, SEO Meta Sync, the WPML/doctor/import/translation reports and
+ * WordPress's own Tools → Import) is off:
  * no Tools entry, no admin-post handler and no auto-run on a version bump,
  * whatever ESTECAPELLI_ENABLE_CONTENT_MUTATIONS says. Content is edited in
  * wp-admin now, and a re-import would revert those edits.
@@ -122,17 +124,35 @@ require get_template_directory() . '/inc/careers.php';
 // After leads.php: the measurement layer reads its language + result helpers.
 require get_template_directory() . '/inc/analytics.php';
 require get_template_directory() . '/inc/consent-string-fallbacks.php';
-// Read-only reports, so they stay available even when content mutations are
-// locked. Each carries its own opt-in constant for the actions it offers.
-if ( is_admin() ) {
+// Import-era reports (WPML pages, doctor languages, import damage, translation
+// lock, translation saves). Read-only, but they only mattered while importing,
+// so they are closed with the importers — see ESTECAPELLI_ENABLE_IMPORTERS.
+if ( is_admin() && estecapelli_importers_enabled() ) {
 	require get_template_directory() . '/inc/admin/wpml-page-diagnostic.php';
-	require get_template_directory() . '/inc/admin/doctor-language-diagnostic.php';
+	require_once get_template_directory() . '/inc/admin/doctor-language-diagnostic.php';
 	require get_template_directory() . '/inc/admin/import-damage-report.php';
 	require get_template_directory() . '/inc/admin/translation-lock-diagnostic.php';
 	require get_template_directory() . '/inc/admin/translation-save-recorder.php';
+}
 
-	// SEO Meta Sync: copies inc/data/seo-meta/*.json into empty Rank Math
-	// fields so the copy shows in the editor. Fill-blanks only.
+/*
+ * WordPress's own Tools → Import (WXR/RSS importers) is closed too: nobody
+ * gets the 'import' capability while the importer switch is off. Tools →
+ * Export stays, it only reads.
+ */
+if ( ! estecapelli_importers_enabled() ) {
+	add_filter(
+		'user_has_cap',
+		static function ( $allcaps ) {
+			unset( $allcaps['import'] );
+			return $allcaps;
+		}
+	);
+}
+
+// SEO Meta Sync: copied inc/data/seo-meta/*.json into empty Rank Math fields
+// (run on live 2026-12-02). The written values stay; the tool is closed.
+if ( is_admin() && estecapelli_importers_enabled() ) {
 	require get_template_directory() . '/inc/admin/seo-meta-sync.php';
 }
 
@@ -153,6 +173,8 @@ if ( is_admin() && defined( 'ESTECAPELLI_ENABLE_PL_PAGE_REPAIR' ) && true === ES
  * pressed; Tools → Doctor Languages diagnoses without enabling anything.
  */
 if ( is_admin() && defined( 'ESTECAPELLI_ENABLE_DOCTOR_REPAIR' ) && true === ESTECAPELLI_ENABLE_DOCTOR_REPAIR ) {
+	// Shares the expected-positions table with the Doctor Languages report.
+	require_once get_template_directory() . '/inc/admin/doctor-language-diagnostic.php';
 	require get_template_directory() . '/inc/admin/doctor-repair.php';
 }
 
