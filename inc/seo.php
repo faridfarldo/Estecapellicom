@@ -194,3 +194,16 @@ function estecapelli_seo_home_og_image() {
 	printf( "<meta name=\"twitter:image\" content=\"%s\" />\n", esc_url( $url ) );
 }
 add_action( 'wp_head', 'estecapelli_seo_home_og_image', 2 );
+
+/**
+ * Drop Rank Math's "Written by / Time to read" Slack labels on the homepage.
+ * The Home pages are plain pages, so the labels showed the admin login as the
+ * author of the clinic homepage in every Slack/Facebook/X link preview.
+ *
+ * @param array $data Label => value pairs.
+ * @return array
+ */
+function estecapelli_seo_home_slack_labels( $data ) {
+	return is_front_page() ? array() : $data;
+}
+add_filter( 'rank_math/opengraph/slack_enhanced_data', 'estecapelli_seo_home_slack_labels', 99 );
