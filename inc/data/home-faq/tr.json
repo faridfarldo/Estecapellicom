@@ -1,0 +1,47 @@
+{
+	"eyebrow": "SSS",
+	"title": "İstanbul'da Saç Ekimi: Sıkça Sorulan Sorular",
+	"lead": "Hastalarımızın saç ekimi için İstanbul'a gelmeden önce en çok sorduğu sorulara net yanıtlar.",
+	"items": [
+		{
+			"q": "İstanbul'da saç ekimi için neden Estecapelli'yi seçmeliyim?",
+			"a": "<p>Estecapelli, İstanbul'da Sağlık Bakanlığı ruhsatlı bir saç ekimi ve estetik kliniğidir ve 2010'dan bu yana hasta kabul etmektedir. Operasyonlar özel steril ameliyathanelerde yapılır, her tedavi planı <a href=\"/tr/hakkimizda/doktorlarimiz/\">tıbbi ekibimiz</a> tarafından hazırlanır ve fiyat sabit ve her şey dahildir; böylece yola çıkmadan toplam maliyeti bilirsiniz.</p>"
+		},
+		{
+			"q": "Estecapelli'de saç ekimi ne kadar tutar?",
+			"a": "<p>Estecapelli'de saç ekimi, greft sayısından bağımsız olarak, genellikle 1.700 ile 4.500 dolar arasında sabit ve her şey dahil bir fiyata sahiptir. Greft başına ücret alan kliniklerin aksine, ihtiyacınız olan greft sayısı arttıkça fiyat yükselmez. Kesin fiyatınız, fotoğraflarınızın ücretsiz değerlendirmesinin ardından yazılı olarak onaylanır. Diğer ülkelerle <a href=\"/tr/sac-ekimi/\">fiyat karşılaştırmasına</a> göz atın.</p>"
+		},
+		{
+			"q": "Saç ekimi paketine neler dahil?",
+			"a": "<p>Her şey dahil paket; vakanız için seçilen teknikle yapılan operasyonu, 5 yıldızlı otelde konaklamayı, havalimanı, otel ve klinik arasında VIP transferleri, kişisel tercümanı, ağrısız anesteziyi ve operasyon sonrası takip ekibini kapsar. Operasyon günü gizli bir ek ücret eklenmez.</p>"
+		},
+		{
+			"q": "Bana hangi saç ekimi tekniği uygun?",
+			"a": "<p>Doğru teknik; dökülme tipinize, donör bölgenize ve saç yapınıza bağlıdır. Bu yüzden tıbbi ekibimiz fotoğraflarınızı değerlendirdikten sonra size en uygun tekniği önerir. <a href=\"/tr/sac-ekimi/safir-fue-sac-ekimi/\">Safir FUE</a>, <a href=\"/tr/sac-ekimi/dhi-sac-ekimi/\">DHI</a> ve <a href=\"/tr/sac-ekimi/exosome-fue-sac-ekimi/\">Exosome FUE</a> uyguluyoruz; buna greftlerin tutunmasını desteklemek için Estecapelli tarafından geliştirilen üç aşamalı <a href=\"/tr/sac-ekimi/vita-tedavisi/\">VITA Tedavisi</a> eklenebilir.</p>"
+		},
+		{
+			"q": "Saç ekimi acı verir mi?",
+			"a": "<p>Hayır. Operasyon lokal anestezi altında yapılır; uyanık ama rahat olursunuz ve seans boyunca ağrı hissetmezsiniz. Greft sayısına bağlı olarak genellikle altı ile sekiz saat sürer ve aynı gün otelinize dönersiniz. Sonraki günlerde hafif hassasiyet normaldir ve birkaç gün içinde geçer.</p>"
+		},
+		{
+			"q": "İstanbul'da kaç gün kalmam gerekiyor?",
+			"a": "<p>Hastalarımızın çoğu İstanbul'da yaklaşık üç gün kalır: varışta muayene ve planlama, operasyon ve dönüş uçuşundan önce bakım bilgilendirmesiyle birlikte ilk yıkama. Otel, transfer ve tercüman bu randevulara göre ayarlanır.</p>"
+		},
+		{
+			"q": "Saç ekiminin sonuçlarını ne zaman görürüm?",
+			"a": "<p>Ekilen saçlar genellikle ilk haftalarda dökülür; bu tamamen normaldir. Yeni çıkış üçüncü-dördüncü ay civarında başlar, belirgin yoğunluk altı ile dokuzuncu aylar arasında oluşur ve nihai sonuç yaklaşık on ikinci ayda görülür. Sonuçlar kişiden kişiye farklılık gösterir.</p>"
+		},
+		{
+			"q": "Kadınlar saç ekimi yaptırabilir mi?",
+			"a": "<p>Evet. Saçları seyrelen ya da saç çizgisi geriye çekilen pek çok kadın, donör bölgesi sağlıklı olduğu ve dökülmenin nedeni değerlendirildiği sürece uygun adaydır. <a href=\"/tr/sac-ekimi/kadin-sac-ekimi/\">Kadın saç ekimi</a> çoğu zaman saçın tamamı kazınmadan yapılabilir.</p>"
+		},
+		{
+			"q": "Saç ekiminden sonra ne zaman işe dönebilirim?",
+			"a": "<p>Çoğu kişi masa başı işine birkaç gün içinde döner. Küçük kabuklar yaklaşık on gün içinde dökülür. İlk iki hafta boyunca ağır egzersizden, doğrudan güneşten ve yüzmekten kaçının ve takip ekibimizin verdiği bakım planına uyun.</p>"
+		},
+		{
+			"q": "Ücretsiz ön görüşmeyi nasıl alabilirim?",
+			"a": "<p>Saçınızın birkaç fotoğrafını <a href=\"/tr/iletisim/\">iletişim formu</a> ya da WhatsApp üzerinden bize gönderin veya bu sayfadaki ücretsiz saç analizini deneyin. Tıbbi ekibimiz genellikle birkaç saat içinde önerdiği teknik, ihtiyacınız olan tahmini greft sayısı ve bağlayıcı olmayan, her şey dahil bir fiyat teklifiyle size döner.</p>"
+		}
+	]
+}
