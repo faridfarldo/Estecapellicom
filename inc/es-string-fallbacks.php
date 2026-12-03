@@ -324,6 +324,7 @@ function estecapelli_es_gettext_fallback( $translation, $text, $domain ) {
 			'Click any photo to open the gallery' => 'Haz clic en cualquier foto para abrir la galería',
 			'Contents' => 'Contenido',
 			'Enlarge photo' => 'Ampliar foto',
+			'%s before and after' => '%s: antes y después',
 			'Go to photo %d' => 'Ir a la foto %d',
 			'Hover or tap to discover' => 'Pasa el cursor o toca para descubrir',
 			'Included' => 'Incluido',

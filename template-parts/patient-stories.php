@@ -196,7 +196,7 @@ $image_style = function ( $story, $position_key, $transform_key ) {
 							>
 								<span class="stories__poster-thumb<?php echo $thumbnail ? '' : ' stories__poster-thumb--placeholder'; ?>"<?php if ( $thumbnail ) : ?> style="--poster-bg:url('<?php echo esc_url( $thumbnail ); ?>')"<?php endif; ?>>
 									<?php if ( $thumbnail ) : ?>
-										<img src="<?php echo esc_url( $thumbnail ); ?>" alt="" loading="lazy" decoding="async"<?php if ( $photo_style ) : ?> style="<?php echo esc_attr( $photo_style ); ?>"<?php endif; ?> />
+										<img src="<?php echo esc_url( $thumbnail ); ?>" alt="<?php echo esc_attr( $story['name'] . ( empty( $story['pre_title'] ) ? '' : ' — ' . $story['pre_title'] ) ); ?>" loading="lazy" decoding="async"<?php if ( $photo_style ) : ?> style="<?php echo esc_attr( $photo_style ); ?>"<?php endif; ?> />
 									<?php else : ?>
 										<span class="stories__poster-initial" aria-hidden="true"><?php echo esc_html( $initial ); ?></span>
 									<?php endif; ?>

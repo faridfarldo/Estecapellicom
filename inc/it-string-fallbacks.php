@@ -312,6 +312,7 @@ function estecapelli_it_gettext_fallback( $translation, $text, $domain ) {
 		'Click any photo to open the gallery' => 'Fai clic su una foto per aprire la galleria',
 		'Contents' => 'Contenuti',
 		'Enlarge photo' => 'Ingrandisci la foto',
+			'%s before and after' => '%s: prima e dopo',
 		'Go to photo %d' => 'Vai alla foto %d',
 		'Hover or tap to discover' => 'Passa il cursore o tocca per scoprire',
 		'Included' => 'Incluso',

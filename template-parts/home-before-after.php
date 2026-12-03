@@ -49,7 +49,8 @@ foreach ( $ht_group['services'] as $sb ) {
 		$images[] = array(
 			'thumb' => $sizes['medium'] ?? ( $sizes['large'] ?? $im['url'] ),
 			'full'  => $sizes['large'] ?? $im['url'],
-			'alt'   => $im['alt'] ?: get_the_title( $svc ),
+			/* translators: %s: treatment name. */
+			'alt'   => $im['alt'] ?: sprintf( __( '%s before and after', 'estecapelli' ), get_the_title( $svc ) ),
 		);
 	}
 	if ( empty( $images ) ) {
@@ -176,7 +177,7 @@ $gallery_url = estecapelli_indexed_url( '/en/before-after' );
 											data-caption="<?php echo esc_attr( $img['alt'] ); ?>"
 											aria-label="<?php esc_attr_e( 'Enlarge photo', 'estecapelli' ); ?>"
 										>
-											<img src="<?php echo esc_url( $img['thumb'] ); ?>" alt="" loading="lazy" decoding="async" />
+											<img src="<?php echo esc_url( $img['thumb'] ); ?>" alt="<?php echo esc_attr( $img['alt'] ); ?>" loading="lazy" decoding="async" />
 										</button>
 									</li>
 								<?php endforeach; ?>
@@ -222,7 +223,7 @@ $gallery_url = estecapelli_indexed_url( '/en/before-after' );
 										data-hba-alt="<?php echo esc_attr( $img['alt'] ); ?>"
 										aria-label="<?php esc_attr_e( 'Open the gallery', 'estecapelli' ); ?>"
 									>
-										<img src="<?php echo esc_url( $img['thumb'] ); ?>" alt="" loading="lazy" decoding="async" />
+										<img src="<?php echo esc_url( $img['thumb'] ); ?>" alt="<?php echo esc_attr( $img['alt'] ); ?>" loading="lazy" decoding="async" />
 									</button>
 								</li>
 							<?php endforeach; ?>
@@ -268,7 +269,7 @@ $gallery_url = estecapelli_indexed_url( '/en/before-after' );
 										printf( esc_attr__( 'View result %d', 'estecapelli' ), (int) $idx + 1 );
 									?>"
 								>
-									<img src="<?php echo esc_url( $img['thumb'] ); ?>" alt="" loading="lazy" decoding="async" />
+									<img src="<?php echo esc_url( $img['thumb'] ); ?>" alt="<?php echo esc_attr( $img['alt'] ); ?>" loading="lazy" decoding="async" />
 								</button>
 							</li>
 						<?php endforeach; ?>

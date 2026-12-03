@@ -77,7 +77,7 @@ foreach ( $result_ids as $rid ) {
 						<?php if ( ! empty( $exp['eyebrow'] ) ) : ?>
 							<span class="hero-exp__eyebrow"><?php echo esc_html( $exp['eyebrow'] ); ?></span>
 						<?php endif; ?>
-						<h2 class="hero-exp__title"><?php echo esc_html( $exp['headline'] ); ?></h2>
+						<h1 class="hero-exp__title"><?php echo esc_html( $exp['headline'] ); ?></h1>
 						<p class="hero-exp__lead"><?php echo esc_html( $exp['body'] ); ?></p>
 						<?php if ( ! empty( $exp['cta']['url'] ) ) : ?>
 							<a class="btn btn-accent btn-lg" href="<?php echo esc_url( $exp['cta']['url'] ); ?>">
@@ -153,7 +153,7 @@ foreach ( $result_ids as $rid ) {
 					$hs_hint = ! empty( $intro['hint'] ) ? $intro['hint'] : __( 'Select a method to play', 'estecapelli' );
 					?>
 					<div class="shell hero-split__intro">
-						<h1 id="hero-split-title" class="hero-split__headline"><?php echo esc_html( $intro['headline'] ); ?></h1>
+						<h2 id="hero-split-title" class="hero-split__headline"><?php echo esc_html( $intro['headline'] ); ?></h2>
 						<span class="hero-split__hint">
 							<?php estecapelli_icon( 'sparkles', array( 'width' => 14, 'height' => 14 ) ); ?>
 							<?php echo esc_html( $hs_hint ); ?>

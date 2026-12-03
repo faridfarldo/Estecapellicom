@@ -196,6 +196,7 @@ function estecapelli_pl_gettext_fallback( $translation, $text, $domain ) {
 			'Click any photo to open the gallery' => 'Kliknij dowolne zdjęcie, aby otworzyć galerię',
 			'Use the arrows to browse · click any photo to enlarge' => 'Przeglądaj strzałkami · kliknij zdjęcie, aby powiększyć',
 			'Enlarge photo' => 'Powiększ zdjęcie',
+			'%s before and after' => '%s: przed i po',
 			'Photo viewer' => 'Przeglądarka zdjęć',
 			'More patient stories' => 'Więcej historii pacjentów',
 			'Their results speak louder than any ad ever could.' => 'Ich rezultaty mówią więcej niż jakakolwiek reklama.',

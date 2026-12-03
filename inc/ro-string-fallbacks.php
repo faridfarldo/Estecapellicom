@@ -346,6 +346,7 @@ function estecapelli_ro_gettext_fallback( $translation, $text, $domain ) {
 			'Click any photo to open the gallery' => 'Dă clic pe orice fotografie pentru a deschide galeria',
 			'Contents' => 'Cuprins',
 			'Enlarge photo' => 'Mărește fotografia',
+			'%s before and after' => '%s: înainte și după',
 			'Go to photo %d' => 'Mergi la fotografia %d',
 			'Hover or tap to discover' => 'Treci cu mouse-ul sau atinge pentru a descoperi',
 			'Included' => 'Inclus',
