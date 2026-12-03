@@ -150,7 +150,7 @@ function estecapelli_seo_fix_schema( $data ) {
 				);
 			}
 			if ( empty( $node['hasMap'] ) ) {
-				$node['hasMap'] = 'https://www.google.com/maps/search/?api=1&query=41.0611238,28.9917516';
+				$node['hasMap'] = 'https://maps.google.com/?q=41.0611238,28.9917516';
 			}
 		}
 	}

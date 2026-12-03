@@ -136,7 +136,7 @@ $total = (int) $latest->post_count;
 
 									<span class="posts__list-thumb">
 										<?php if ( has_post_thumbnail() ) : ?>
-											<?php the_post_thumbnail( 'medium', array( 'class' => 'posts__list-img', 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ); ?>
+											<?php the_post_thumbnail( 'medium', array( 'class' => 'posts__list-img', 'loading' => 'lazy', 'decoding' => 'async', 'alt' => the_title_attribute( array( 'echo' => false ) ) ) ); ?>
 										<?php else : ?>
 											<span class="posts__list-fallback" aria-hidden="true">
 												<?php estecapelli_icon( 'book-open', array( 'width' => 22, 'height' => 22 ) ); ?>
