@@ -78,6 +78,7 @@ require get_template_directory() . '/inc/db-error-display.php';
 require get_template_directory() . '/inc/indexed-urls.php';
 require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/home-pages.php';
+require get_template_directory() . '/inc/home-faq.php';
 require get_template_directory() . '/inc/svg-support.php';
 require get_template_directory() . '/inc/disable-comments.php';
 require get_template_directory() . '/inc/class-estecapelli-walker-nav-menu.php';

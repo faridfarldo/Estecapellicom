@@ -33,4 +33,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <?php get_template_part( 'template-parts/facilities' ); ?>
 
+<?php get_template_part( 'template-parts/home', 'faq' ); ?>
+
 <?php get_template_part( 'template-parts/latest', 'posts' ); ?>
