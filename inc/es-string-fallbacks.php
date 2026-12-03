@@ -325,6 +325,7 @@ function estecapelli_es_gettext_fallback( $translation, $text, $domain ) {
 			'Contents' => 'Contenido',
 			'Enlarge photo' => 'Ampliar foto',
 			'%s before and after' => '%s: antes y después',
+			'Türkiye' => 'Turquía',
 			'Go to photo %d' => 'Ir a la foto %d',
 			'Hover or tap to discover' => 'Pasa el cursor o toca para descubrir',
 			'Included' => 'Incluido',

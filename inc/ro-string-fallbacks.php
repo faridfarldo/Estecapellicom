@@ -347,6 +347,7 @@ function estecapelli_ro_gettext_fallback( $translation, $text, $domain ) {
 			'Contents' => 'Cuprins',
 			'Enlarge photo' => 'Mărește fotografia',
 			'%s before and after' => '%s: înainte și după',
+			'Türkiye' => 'Turcia',
 			'Go to photo %d' => 'Mergi la fotografia %d',
 			'Hover or tap to discover' => 'Treci cu mouse-ul sau atinge pentru a descoperi',
 			'Included' => 'Inclus',

@@ -675,7 +675,9 @@ if ( ! function_exists( 'estecapelli_footer_contact' ) ) {
 		}
 		return array(
 			'heading'  => __( 'Visit Us', 'estecapelli' ),
-			'address'  => __( '19 Mayıs Mah. Dr. Hüsnü İsmet Öztürk Sk. Plaza Sitesi No: 1E/4, Şişli / İstanbul, Türkiye', 'estecapelli' ),
+			// Street line matches the Google Business Profile word for word (NAP
+			// consistency); only the country name is translated.
+			'address'  => 'Cevahir AVM Arkası, 19 Mayıs Caddesi, Dr. Hüsnü İsmet Öztürk Sk. Şişli Plaza E Blok, 34360 Şişli/İstanbul, ' . __( 'Türkiye', 'estecapelli' ),
 			'phone'    => '+90 541 541 0041',
 			'whatsapp' => ESTECAPELLI_WHATSAPP,
 			'email'    => 'info@estecapelli.com',

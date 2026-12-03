@@ -142,6 +142,16 @@ function estecapelli_seo_fix_schema( $data ) {
 				$node['sameAs'] = array_values( array_unique( array_merge( (array) ( $node['sameAs'] ?? array() ), $same_as ) ) );
 			}
 			$node['medicalSpecialty'] = array( 'Dermatology', 'PlasticSurgery', 'Dentistry' );
+			if ( empty( $node['geo'] ) ) {
+				$node['geo'] = array(
+					'@type'     => 'GeoCoordinates',
+					'latitude'  => 41.0611238,
+					'longitude' => 28.9917516,
+				);
+			}
+			if ( empty( $node['hasMap'] ) ) {
+				$node['hasMap'] = 'https://www.google.com/maps/search/?api=1&query=41.0611238,28.9917516';
+			}
 		}
 	}
 	unset( $node );
