@@ -1253,6 +1253,26 @@ function estecapelli_hero_results() {
 }
 
 /**
+ * Small preview for the hero carousel's prev/next arrows: the image's
+ * "-thumb.webp" sibling made by tools/optimize-hero-images.js, when it exists.
+ * The arrow box is ~80x100, so the full slide image (up to 280 KB) is waste.
+ *
+ * @param string $url A theme image URL.
+ * @return string
+ */
+function estecapelli_hero_thumb( $url ) {
+	$base = get_template_directory_uri();
+	if ( '' === (string) $url || 0 !== strpos( $url, $base ) ) {
+		return (string) $url;
+	}
+	$thumb = preg_replace( '/.(webp|jpe?g|png)$/i', '-thumb.webp', $url );
+	if ( $thumb !== $url && file_exists( get_template_directory() . substr( $thumb, strlen( $base ) ) ) ) {
+		return $thumb;
+	}
+	return $url;
+}
+
+/**
  * The 'sizes' attribute for the hero "after" photo: its box is capped at 460px
  * (.hero-exp__media) and spans the screen width minus padding on small phones.
  */

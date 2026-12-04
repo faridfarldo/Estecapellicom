@@ -32,7 +32,7 @@ $results = estecapelli_hero_results();
 		<div class="hero-x__track" data-hero-track>
 
 			<!-- ===== Slide 1 — Most experienced (default) ===== -->
-			<div class="hero-x__slide hero-x__slide--expert" data-hero-slide data-hero-title="<?php esc_attr_e( 'World-Class Experience', 'estecapelli' ); ?>" data-hero-thumb="<?php echo esc_url( $results[0]['after'] ?? $exp['photo'] ); ?>">
+			<div class="hero-x__slide hero-x__slide--expert" data-hero-slide data-hero-title="<?php esc_attr_e( 'World-Class Experience', 'estecapelli' ); ?>" data-hero-thumb="<?php echo esc_url( estecapelli_hero_thumb( $results[0]['srcset'] ? str_replace( 'after-920.webp', 'after-480.webp', $results[0]['after'] ) : ( $results[0]['after'] ?? $exp['photo'] ) ) ); ?>">
 				<div class="hero-x__bg" aria-hidden="true">
 					<span class="hero-x__glow hero-x__glow--a"></span>
 					<span class="hero-x__glow hero-x__glow--b"></span>
@@ -102,7 +102,7 @@ $results = estecapelli_hero_results();
 			</div>
 
 			<!-- ===== Slide 2 — Exosome / VITA split ===== -->
-			<div class="hero-x__slide" data-hero-slide data-hero-title="<?php esc_attr_e( 'Signature Methods', 'estecapelli' ); ?>" data-hero-thumb="<?php echo esc_url( $panels['exosome']['cover'] ?? '' ); ?>">
+			<div class="hero-x__slide" data-hero-slide data-hero-title="<?php esc_attr_e( 'Signature Methods', 'estecapelli' ); ?>" data-hero-thumb="<?php echo esc_url( estecapelli_hero_thumb( $panels['exosome']['cover'] ?? '' ) ); ?>">
 				<div class="hero-split" aria-labelledby="hero-split-title">
 
 					<div class="hero-split__bg" aria-hidden="true">
@@ -132,10 +132,12 @@ $results = estecapelli_hero_results();
 
 								<?php if ( ! empty( $p['cover'] ) ) : ?>
 									<?php
-									// This split is slide 2 now, off screen at load, so its covers
-									// no longer compete with the expert slide's LCP photo.
+									// Slide 2, off screen at load. Native lazy loading still fetched
+									// these (the slide is only one screen to the right), so the src
+									// waits in data-hero-defer until the first visitor input
+									// (initHeroDeferredImages in main.js).
 									?>
-									<img class="hero-split__cover" src="<?php echo esc_url( $p['cover'] ); ?>" alt="<?php echo esc_attr( $p['name'] . ' ' . $p['tag'] ); ?>" loading="lazy" decoding="async" />
+									<img class="hero-split__cover" data-hero-defer="<?php echo esc_url( $p['cover'] ); ?>" alt="<?php echo esc_attr( $p['name'] . ' ' . $p['tag'] ); ?>" decoding="async" />
 								<?php endif; ?>
 
 								<?php if ( ! empty( $p['video'] ) ) : ?>
@@ -182,12 +184,13 @@ $results = estecapelli_hero_results();
 			$dental_before = get_template_directory_uri() . '/assets/images/hero/dental-before.webp';
 			$dental_cta    = estecapelli_indexed_url( '/en/dental-treatment' );
 			?>
-			<div class="hero-x__slide hero-x__slide--dental" data-hero-slide data-hero-title="<?php esc_attr_e( 'Estecapelli Dental', 'estecapelli' ); ?>" data-hero-thumb="<?php echo esc_url( $dental_img ); ?>">
-				<img class="hero-dnt__bg" src="<?php echo esc_url( $dental_img ); ?>" alt="<?php esc_attr_e( 'Estecapelli dental patient smiling', 'estecapelli' ); ?>" loading="lazy" decoding="async" />
+			<div class="hero-x__slide hero-x__slide--dental" data-hero-slide data-hero-title="<?php esc_attr_e( 'Estecapelli Dental', 'estecapelli' ); ?>" data-hero-thumb="<?php echo esc_url( estecapelli_hero_thumb( $dental_img ) ); ?>">
+				<?php // Off screen at load: src waits for the first visitor input (see slide 2). ?>
+				<img class="hero-dnt__bg" data-hero-defer="<?php echo esc_url( $dental_img ); ?>" alt="<?php esc_attr_e( 'Estecapelli dental patient smiling', 'estecapelli' ); ?>" decoding="async" />
 				<span class="hero-dnt__scrim" aria-hidden="true"></span>
 
 				<figure class="hero-dnt__before" aria-hidden="true">
-					<img src="<?php echo esc_url( $dental_before ); ?>" alt="" loading="lazy" decoding="async" />
+					<img data-hero-defer="<?php echo esc_url( $dental_before ); ?>" alt="" decoding="async" />
 					<figcaption><?php esc_html_e( 'Before', 'estecapelli' ); ?></figcaption>
 				</figure>
 

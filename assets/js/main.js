@@ -254,6 +254,19 @@
 		});
 	}
 
+	/*
+	 * Give deferred images (data-hba-defer, see home-before-after.php) their src.
+	 * skipViewer leaves the gallery viewer's strip alone; it waits for the viewer.
+	 */
+	function revealDeferredImages(scope, skipViewer) {
+		if (!scope) return;
+		scope.querySelectorAll('img[data-hba-defer]').forEach(function (img) {
+			if (skipViewer && img.closest('[data-hba-viewer]')) return;
+			img.src = img.getAttribute('data-hba-defer');
+			img.removeAttribute('data-hba-defer');
+		});
+	}
+
 	function initServicesTabs() {
 		var lists = document.querySelectorAll('[data-services-tablist]');
 		if (!lists.length) return;
@@ -273,6 +286,7 @@
 				panels.forEach(function (p, i) {
 					if (i === idx) {
 						p.removeAttribute('hidden');
+						revealDeferredImages(p, true);
 					} else {
 						p.setAttribute('hidden', '');
 					}
@@ -524,6 +538,45 @@
 	}
 
 	/*
+	 * Run cb once, on the visitor's first scroll of the page, tap, click or key.
+	 *
+	 * These are exactly the inputs that end Largest Contentful Paint recording
+	 * (mouse movement does not), so anything started from here can never be
+	 * counted as LCP. Inner strips that scroll themselves (tab bars centring on
+	 * init/resize, carousels) also fire scroll events, which the capture
+	 * listener sees; only a scroll of the page itself is the visitor.
+	 */
+	function onFirstVisitorInput(cb) {
+		var events = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'wheel'];
+		var done = false;
+		function handler(e) {
+			if (done) return;
+			if (e.type === 'scroll' && e.target !== document && e.target !== window) return;
+			done = true;
+			events.forEach(function (ev) { window.removeEventListener(ev, handler, true); });
+			cb();
+		}
+		events.forEach(function (ev) { window.addEventListener(ev, handler, { capture: true, passive: true }); });
+	}
+
+	/*
+	 * Hero slides 2 and 3 sit just right of the screen, close enough that native
+	 * lazy loading fetches their large images at load (~320 KB) although nobody
+	 * has seen them yet. Their <img>s carry data-hero-defer instead of src and
+	 * get it on the first visitor input — always before an arrow/dot click
+	 * lands, since a click starts with pointerdown.
+	 */
+	function initHeroDeferredImages() {
+		if (!document.querySelector('img[data-hero-defer]')) return;
+		onFirstVisitorInput(function () {
+			document.querySelectorAll('img[data-hero-defer]').forEach(function (img) {
+				img.src = img.getAttribute('data-hero-defer');
+				img.removeAttribute('data-hero-defer');
+			});
+		});
+	}
+
+	/*
 	 * Expert hero slide: rotate through the real patient before/after sets every
 	 * 3s. The big "after" photo and the two "before" thumbnails advance together
 	 * so each frame shows one patient. This runs independently of (and instead of)
@@ -595,16 +648,11 @@
 			preloadSet(i + 1);
 			timer = setInterval(tick, DELAY);
 		}
-		// Only events that also end LCP recording. Mouse movement does NOT end it,
-		// so starting on hover would let swaps count as LCP again.
-		var START_EVENTS = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'wheel'];
-		function onFirstInput() {
-			START_EVENTS.forEach(function (ev) { window.removeEventListener(ev, onFirstInput, true); });
+		onFirstVisitorInput(function () {
 			// A short pause after the first input, so the first swap does not land
 			// in the middle of the visitor's own tap/scroll (that would cost INP).
 			setTimeout(beginRotation, 1500);
-		}
-		START_EVENTS.forEach(function (ev) { window.addEventListener(ev, onFirstInput, { capture: true, passive: true }); });
+		});
 
 		var prev = root.querySelector('[data-result-prev]');
 		var next = root.querySelector('[data-result-next]');
@@ -761,6 +809,7 @@
 			}
 
 			function openViewer(src, alt) {
+				revealDeferredImages(viewer, false);
 				setMain(src, alt);
 				board.hidden = true;
 				viewer.hidden = false;
@@ -2059,6 +2108,7 @@
 		initSignatureCards();
 		initHeroCarousel();
 		initHeroResults();
+		initHeroDeferredImages();
 		initHeroSplit();
 		initHomeBaGallery();
 		initBAScroll();

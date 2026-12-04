@@ -144,6 +144,11 @@ $gallery_url = estecapelli_indexed_url( '/en/before-after' );
 
 		<?php foreach ( $techniques as $i => $tech ) :
 			$is_first = ( 0 === $i );
+			// Only the first tab is visible at load, yet Chrome fetched every
+			// hidden tab's thumbnails too (~100 images, ~1.7 MB). Hidden panels
+			// park the URL in data-hba-defer; main.js moves it to src when the
+			// tab opens. The viewer's thumbnail strip always waits for the viewer.
+			$img_src_attr = $is_first ? 'src' : 'data-hba-defer';
 			?>
 			<div
 				id="home-ba-panel-<?php echo (int) $tech['id']; ?>"
@@ -177,7 +182,7 @@ $gallery_url = estecapelli_indexed_url( '/en/before-after' );
 											data-caption="<?php echo esc_attr( $img['alt'] ); ?>"
 											aria-label="<?php esc_attr_e( 'Enlarge photo', 'estecapelli' ); ?>"
 										>
-											<img src="<?php echo esc_url( $img['thumb'] ); ?>" alt="<?php echo esc_attr( $img['alt'] ); ?>" loading="lazy" decoding="async" />
+											<img <?php echo $img_src_attr; ?>="<?php echo esc_url( $img['thumb'] ); ?>" alt="<?php echo esc_attr( $img['alt'] ); ?>" loading="lazy" decoding="async" />
 										</button>
 									</li>
 								<?php endforeach; ?>
@@ -223,7 +228,7 @@ $gallery_url = estecapelli_indexed_url( '/en/before-after' );
 										data-hba-alt="<?php echo esc_attr( $img['alt'] ); ?>"
 										aria-label="<?php esc_attr_e( 'Open the gallery', 'estecapelli' ); ?>"
 									>
-										<img src="<?php echo esc_url( $img['thumb'] ); ?>" alt="<?php echo esc_attr( $img['alt'] ); ?>" loading="lazy" decoding="async" />
+										<img <?php echo $img_src_attr; ?>="<?php echo esc_url( $img['thumb'] ); ?>" alt="<?php echo esc_attr( $img['alt'] ); ?>" loading="lazy" decoding="async" />
 									</button>
 								</li>
 							<?php endforeach; ?>
@@ -269,7 +274,7 @@ $gallery_url = estecapelli_indexed_url( '/en/before-after' );
 										printf( esc_attr__( 'View result %d', 'estecapelli' ), (int) $idx + 1 );
 									?>"
 								>
-									<img src="<?php echo esc_url( $img['thumb'] ); ?>" alt="<?php echo esc_attr( $img['alt'] ); ?>" loading="lazy" decoding="async" />
+									<img data-hba-defer="<?php echo esc_url( $img['thumb'] ); ?>" alt="<?php echo esc_attr( $img['alt'] ); ?>" decoding="async" />
 								</button>
 							</li>
 						<?php endforeach; ?>
