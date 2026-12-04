@@ -19,16 +19,24 @@
 	<?php // YouTube poster frames (patient stories, ~19 on the homepage). ?>
 	<link rel="dns-prefetch" href="//i.ytimg.com" />
 	<?php
-	// The homepage LCP is the Exosome/VITA cover pair in hero slide 1. They sit
-	// far down the document, so even eager <img> tags are only discovered once
-	// the parser gets there — after the header, nav and language menu. Preloading
-	// starts both fetches in the very first round trip. Only on the front page.
-	if ( is_front_page() && function_exists( 'estecapelli_signature_split' ) ) {
-		$hero_split = estecapelli_signature_split();
-		foreach ( (array) ( $hero_split['panels'] ?? array() ) as $hero_panel ) {
-			if ( ! empty( $hero_panel['cover'] ) ) {
-				printf( "\t<link rel=\"preload\" as=\"image\" href=\"%s\" fetchpriority=\"high\" />\n", esc_url( $hero_panel['cover'] ) );
-			}
+	// The homepage LCP is the first patient photo in hero slide 1 (the expert
+	// slide). It sits far down the document, so even an eager <img> is only
+	// discovered once the parser gets past the header, nav and language menu.
+	// Preloading starts the fetch in the very first round trip. Only on the
+	// homepage (any language). (This used to preload the Exosome/VITA covers, which moved to
+	// slide 2 — off screen at load — so they stole bandwidth from the real LCP.)
+	if ( ( is_front_page() || is_page_template( 'home-page.php' ) ) && function_exists( 'estecapelli_hero_results' ) ) {
+		$hero_results = estecapelli_hero_results();
+		$hero_first   = $hero_results[0] ?? null;
+		if ( $hero_first && ! empty( $hero_first['srcset'] ) ) {
+			printf(
+				"\t<link rel=\"preload\" as=\"image\" href=\"%s\" imagesrcset=\"%s\" imagesizes=\"%s\" fetchpriority=\"high\" />\n",
+				esc_url( $hero_first['after'] ),
+				esc_attr( $hero_first['srcset'] ),
+				esc_attr( estecapelli_hero_result_sizes() )
+			);
+		} elseif ( $hero_first ) {
+			printf( "\t<link rel=\"preload\" as=\"image\" href=\"%s\" fetchpriority=\"high\" />\n", esc_url( $hero_first['after'] ) );
 		}
 	}
 	?>

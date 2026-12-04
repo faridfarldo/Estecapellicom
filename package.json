@@ -5,7 +5,9 @@
   "description": "Build tooling for the Estecapelli WordPress theme (Tailwind v4 CSS).",
   "scripts": {
     "build:css": "tailwindcss -i ./assets/src/tailwind.css -o ./assets/css/main.css --minify",
-    "watch:css": "tailwindcss -i ./assets/src/tailwind.css -o ./assets/css/main.css --watch"
+    "watch:css": "tailwindcss -i ./assets/src/tailwind.css -o ./assets/css/main.css --watch",
+    "build:critical": "node tools/critical-css.js",
+    "build:hero-images": "node tools/optimize-hero-images.js"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.0",

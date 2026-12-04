@@ -548,12 +548,23 @@
 			var p = data[(idx + data.length) % data.length];
 			if (!p || p.__warmed) return;
 			p.__warmed = true;
-			['after', 'b1', 'b2'].forEach(function (k) { if (p[k]) { var im = new Image(); im.src = p[k]; } });
+			// The big photo goes through srcset, so warm it the same way the <img>
+			// will choose — otherwise the browser fetches one size here and a
+			// different one on the swap.
+			if (p.after) {
+				var big = new Image();
+				if (p.srcset) { big.sizes = after.getAttribute('sizes') || ''; big.srcset = p.srcset; }
+				big.src = p.after;
+			}
+			['b1', 'b2'].forEach(function (k) { if (p[k]) { var im = new Image(); im.src = p[k]; } });
 		}
 
 		var i = 0;
 		function show(idx) {
 			i = (idx + data.length) % data.length;
+			// srcset before src: with srcset set, src alone would not change the
+			// picture. An entry without WebP copies clears srcset so its JPEG shows.
+			if (data[i].srcset) { after.srcset = data[i].srcset; } else { after.removeAttribute('srcset'); }
 			if (data[i].after) after.src = data[i].after;
 			if (data[i].b1) b1.src = data[i].b1;
 			if (data[i].b2) b2.src = data[i].b2;
@@ -569,22 +580,31 @@
 		function tick() { show(i + 1); preloadSet(i + 1); }
 		function restart() { clearInterval(timer); preloadSet(i + 1); timer = setInterval(tick, DELAY); }
 
-		// Hold the rotation until the page has finished loading, then wait once
-		// more before the first swap.
+		// Start rotating only after the visitor's first interaction (scroll,
+		// touch, click or key).
 		//
 		// This photo is the page's largest element, so every swap registers a new
-		// Largest Contentful Paint. Rotating during load kept redefining LCP and
-		// pushed it to 11s — it only stops updating once the visitor interacts,
-		// which an audit never does. Starting late also keeps a dozen patient
-		// photos from competing with the rest of the page for bandwidth.
+		// Largest Contentful Paint, and the browser keeps recording LCP until the
+		// first interaction. A time-based start ("load + 3s") still fell inside
+		// that window: on a throttled audit, load itself takes ~20s, so the swaps
+		// pushed lab LCP to 26s. Input stops LCP recording, so a swap after it can
+		// never count. Real visitors almost always scroll or tap within the
+		// first seconds, so they still see it rotate.
 		function beginRotation() {
 			if (timer) return;
 			preloadSet(i + 1);
 			timer = setInterval(tick, DELAY);
 		}
-		function scheduleRotation() { setTimeout(beginRotation, 3000); }
-		if ('complete' === document.readyState) scheduleRotation();
-		else window.addEventListener('load', scheduleRotation, { once: true });
+		// Only events that also end LCP recording. Mouse movement does NOT end it,
+		// so starting on hover would let swaps count as LCP again.
+		var START_EVENTS = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'wheel'];
+		function onFirstInput() {
+			START_EVENTS.forEach(function (ev) { window.removeEventListener(ev, onFirstInput, true); });
+			// A short pause after the first input, so the first swap does not land
+			// in the middle of the visitor's own tap/scroll (that would cost INP).
+			setTimeout(beginRotation, 1500);
+		}
+		START_EVENTS.forEach(function (ev) { window.addEventListener(ev, onFirstInput, { capture: true, passive: true }); });
 
 		var prev = root.querySelector('[data-result-prev]');
 		var next = root.querySelector('[data-result-next]');

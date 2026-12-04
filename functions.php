@@ -557,16 +557,110 @@ add_action( 'wp_enqueue_scripts', 'estecapelli_enqueue_assets' );
  * WP Rocket cannot do this for us: it leaves external stylesheets alone.
  */
 function estecapelli_async_noncritical_styles( $tag, $handle ) {
-	if ( 'intl-tel-input' !== $handle || is_admin() ) {
+	if ( is_admin() ) {
+		return $tag;
+	}
+	// When the page has inlined critical CSS (see estecapelli_critical_css),
+	// the full stylesheet and the below-the-fold hair widget's CSS stop
+	// blocking first paint as well.
+	$async_handles = array( 'intl-tel-input' );
+	if ( '' !== estecapelli_critical_css() ) {
+		$async_handles[] = 'estecapelli-main';
+		$async_handles[] = 'estecapelli-hair-widget';
+	}
+	if ( ! in_array( $handle, $async_handles, true ) ) {
 		return $tag;
 	}
 	$async = str_replace( "media='all'", "media='print' onload=\"this.media='all';this.onload=null\"", $tag );
 	if ( $async === $tag ) {
 		return $tag; // Markup was not what we expected — leave it render-blocking rather than break it.
 	}
-	return $async . '<noscript>' . $tag . '</noscript>' . "\n";
+	// A media="print" sheet is fetched at the lowest priority. main.css styles
+	// everything below the first screen, so keep its download at the front of
+	// the queue with a preload (the browser reuses that response for the link).
+	$preload = '';
+	if ( 'estecapelli-main' === $handle && preg_match( "/href='([^']+)'/", $tag, $href ) ) {
+		$preload = "<link rel='preload' as='style' href='" . $href[1] . "' />\n";
+	}
+	return $preload . $async . '<noscript>' . $tag . '</noscript>' . "\n";
 }
 add_filter( 'style_loader_tag', 'estecapelli_async_noncritical_styles', 10, 2 );
+
+/**
+ * Which critical-CSS file (assets/css/critical/{key}.css) this request uses,
+ * or '' for none. Keys match PAGES in tools/critical-css.js.
+ *
+ * Homepages only: WP Rocket's Remove Unused CSS already trims main.css on the
+ * inner pages, but not on the homepages.
+ */
+function estecapelli_critical_css_key() {
+	if ( is_front_page() || is_page_template( 'home-page.php' ) ) {
+		return 'home';
+	}
+	return '';
+}
+
+/**
+ * The critical CSS for this request, or '' when there is none or it is stale.
+ *
+ * tools/critical-css.js writes the md5 of the main.css it was cut from into the
+ * file's first line. If main.css has been rebuilt since, the subset may miss
+ * new rules, so it is ignored and main.css loads the normal blocking way
+ * (slower, never broken) until the script is re-run.
+ */
+function estecapelli_critical_css() {
+	static $css = null;
+	if ( null !== $css ) {
+		return $css;
+	}
+	$css = '';
+	$key = estecapelli_critical_css_key();
+	if ( '' === $key || is_customize_preview() ) {
+		return $css;
+	}
+	$file = get_template_directory() . '/assets/css/critical/' . $key . '.css';
+	$main = get_template_directory() . '/assets/css/main.css';
+	if ( ! is_readable( $file ) || ! is_readable( $main ) ) {
+		return $css;
+	}
+	$raw = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	if ( ! preg_match( '/main\.css-md5:([a-f0-9]{32})/', $raw, $m ) ) {
+		return $css;
+	}
+	// Hashing 260 KB on every request is cheap but pointless: remember the hash
+	// per file size + mtime, which change whenever a deploy changes the file.
+	$stamp     = filesize( $main ) . '-' . filemtime( $main );
+	$cache_key = 'estecapelli_main_css_md5';
+	$cached    = get_transient( $cache_key );
+	if ( is_array( $cached ) && isset( $cached['stamp'], $cached['md5'] ) && $cached['stamp'] === $stamp ) {
+		$main_md5 = $cached['md5'];
+	} else {
+		$main_md5 = md5_file( $main );
+		set_transient( $cache_key, array( 'stamp' => $stamp, 'md5' => $main_md5 ), DAY_IN_SECONDS );
+	}
+	if ( $main_md5 !== $m[1] ) {
+		return $css;
+	}
+	// Drop the generator's header comment; the rest is ready-minified CSS.
+	$css = trim( preg_replace( '#^/\*.*?\*/\s*#s', '', $raw, 1 ) );
+	return $css;
+}
+
+/**
+ * Print the critical CSS ahead of the stylesheet links (styles print at
+ * wp_head priority 8), so the first screen paints from it while main.css
+ * downloads in the background.
+ */
+function estecapelli_print_critical_css() {
+	$css = estecapelli_critical_css();
+	if ( '' === $css ) {
+		return;
+	}
+	// Generated from our own main.css; '</' cannot occur in it, but never let a
+	// stray one close the tag.
+	echo "\t<style id=\"estecapelli-critical-css\">" . str_replace( '</', '<\/', $css ) . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+add_action( 'wp_head', 'estecapelli_print_critical_css', 2 );
 
 function estecapelli_widgets_init() {
 	register_sidebar( array(

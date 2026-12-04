@@ -1186,6 +1186,80 @@ if ( ! function_exists( 'estecapelli_home_hero_defaults' ) ) {
 	}
 }
 
+/**
+ * Homepage hero, slide 1: the real patient before/after sets it rotates.
+ *
+ * Shared by template-parts/hero-home.php (markup + rotation data) and
+ * header.php (preload of the first photo), so both always name the same file.
+ *
+ * Each result has 'after' (src), 'srcset' ('' when no WebP copies exist), 'b1',
+ * 'b2' and the per-patient framing 'pos' / 'scale' / 'origin'.
+ *
+ * @return array[]
+ */
+function estecapelli_hero_results() {
+	static $results = null;
+	if ( null !== $results ) {
+		return $results;
+	}
+	// Real patient before/after sets for the "experience" slide. Each folder under
+	// /assets/images/hero-results/{id}/ holds after.jpeg (the big result) plus
+	// b1.jpeg / b2.jpeg (the two "before" angles). The slide auto-rotates through
+	// these every few seconds (see initHeroResults in main.js).
+	$result_ids  = array( 2, 4, 5, 8, 10, 12 );
+	$result_base = get_template_directory_uri() . '/assets/images/hero-results/';
+	// Per-patient framing for the big "after" shot (the photos have different
+	// orientations and the face sits at a different height in each). The box is a
+	// 3/4 portrait crop, so `pos` (object-position) only has room to slide the
+	// crop along the axis where the photo overspills the box: a wide (landscape)
+	// shot slides horizontally, a tall one vertically.
+	$result_pos  = array(
+		2  => '50% 30%',
+		4  => '50% 12%',
+		5  => '58% 30%', // 16:9 shot — bias the horizontal crop so the face sits left of centre
+		8  => '50% 50%',
+		10 => '50% 35%',
+		12 => '50% 30%',
+	);
+	// Some photos are already ~3/4, so object-position alone can't recentre them —
+	// a gentle zoom crops the empty margins and gives the framing room to move.
+	// 'origin' is the scale pivot: a pivot ABOVE the face pushes the face DOWN, a
+	// pivot to its LEFT pushes it RIGHT.
+	$result_zoom = array(
+		8  => array( 'scale' => 1.28, 'origin' => '28% 8%' ), // pull the head down + right to centre it
+	);
+	// Responsive WebP copies made by tools/optimize-hero-images.js. Each one is
+	// used only when its file exists, so a newly added patient still works (as
+	// JPEG) until the script is re-run.
+	$result_dir  = get_template_directory() . '/assets/images/hero-results/';
+	$results     = array();
+	foreach ( $result_ids as $rid ) {
+		$srcset = '';
+		if ( file_exists( $result_dir . $rid . '/after-480.webp' ) && file_exists( $result_dir . $rid . '/after-920.webp' ) ) {
+			$srcset = $result_base . $rid . '/after-480.webp 480w, ' . $result_base . $rid . '/after-920.webp 920w';
+		}
+		$results[] = array(
+			'after'  => $srcset ? $result_base . $rid . '/after-920.webp' : $result_base . $rid . '/after.jpeg',
+			'srcset' => $srcset,
+			'b1'     => $result_base . $rid . ( file_exists( $result_dir . $rid . '/b1.webp' ) ? '/b1.webp' : '/b1.jpeg' ),
+			'b2'     => $result_base . $rid . ( file_exists( $result_dir . $rid . '/b2.webp' ) ? '/b2.webp' : '/b2.jpeg' ),
+			'pos'    => isset( $result_pos[ $rid ] ) ? $result_pos[ $rid ] : '50% 25%',
+			'scale'  => isset( $result_zoom[ $rid ]['scale'] )  ? (float) $result_zoom[ $rid ]['scale'] : 1.0,
+			'origin' => isset( $result_zoom[ $rid ]['origin'] ) ? $result_zoom[ $rid ]['origin'] : '50% 50%',
+		);
+	}
+
+	return $results;
+}
+
+/**
+ * The 'sizes' attribute for the hero "after" photo: its box is capped at 460px
+ * (.hero-exp__media) and spans the screen width minus padding on small phones.
+ */
+function estecapelli_hero_result_sizes() {
+	return '(max-width: 520px) 90vw, 460px';
+}
+
 if ( ! function_exists( 'estecapelli_signature_split' ) ) {
 	/**
 	 * Interactive diagonal split-hero for the two in-house, trademarked
